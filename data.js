@@ -934,5 +934,67 @@ window.GALLERY={
    "w": 1440,
    "h": 1920
   }
+ ],
+ "sky": [
+  {
+   "id": "sky-01",
+   "title": "Three Flankers in Formation",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "sky-02",
+   "title": "The Spiral Climb",
+   "w": 934,
+   "h": 1920
+  },
+  {
+   "id": "sky-03",
+   "title": "Three Ways Out",
+   "w": 1280,
+   "h": 1920
+  },
+  {
+   "id": "sky-04",
+   "title": "Smoke Unravelling",
+   "w": 858,
+   "h": 1920
+  },
+  {
+   "id": "sky-05",
+   "title": "Four in a Line",
+   "w": 885,
+   "h": 1920
+  },
+  {
+   "id": "sky-06",
+   "title": "Banking Away",
+   "w": 1094,
+   "h": 1920
+  },
+  {
+   "id": "sky-07",
+   "title": "Refuelling at Altitude",
+   "w": 1920,
+   "h": 1094
+  },
+  {
+   "id": "sky-08",
+   "title": "Trails Crossing",
+   "w": 1191,
+   "h": 1920
+  },
+  {
+   "id": "sky-09",
+   "title": "Tricolour Over the Trees",
+   "w": 1440,
+   "h": 1920
+  },
+  {
+   "id": "sky-10",
+   "title": "Passing Overhead",
+   "w": 1440,
+   "h": 1920
+  }
  ]
 };

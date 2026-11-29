@@ -11,7 +11,8 @@ const CHAPTERS=[
  {k:'story',t:'Story',d:'Quiet moments that suggest more than they show.'},
  {k:'architecture',t:'Street and Architecture',l:'Street & Architecture',d:'Buildings and the people who pass them: stone, iron, glass, fog and everyday journeys.'},
  {k:'abstract',t:'Abstract',d:'Where the subject dissolves into line, colour and feeling.'},
- {k:'landscape',t:'Landscape',d:'Mist, water, snow and the long light of the day.',g:'c2'}
+ {k:'landscape',t:'Landscape',d:'Mist, water, snow and the long light of the day.',g:'c2'},
+ {k:'sky',t:'Sky Show',d:'Jets, smoke trails and tricolour over the airfield.'}
 ];
 const $=(s,r=document)=>r.querySelector(s);
 const main=$('#gallery'),filters=$('#filters');
