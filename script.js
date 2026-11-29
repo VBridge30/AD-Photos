@@ -74,8 +74,11 @@ const pc=document.createElement('div');pc.className='phone-chaps';pc.innerHTML='
 CHAPTERS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.k=c.k;b.textContent=c.l||c.t;pc.appendChild(b)});
 fs.appendChild(pc);
 pc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.k,true)});
-function setFilter(k,scroll){
+const SLUG={sel:'favourites',monochrome:'monochrome',unforced:'unforced',macro:'macro',story:'story',architecture:'architecture',abstract:'abstract',landscape:'landscape',sky:'skyshow'};
+const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
+function setFilter(k,scroll,fromHash){
   if(k==='all')k='sel';
+  if(!fromHash&&active!==k&&SLUG[k]&&!(k==='sel'&&!location.hash))history.pushState(null,'',k==='sel'?location.pathname+location.search:'#'+SLUG[k]);
   active=k;
   filters.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   document.querySelectorAll('.chapter').forEach(s=>s.classList.toggle('hide',s.dataset.cat!==k));
@@ -84,7 +87,8 @@ function setFilter(k,scroll){
   if(scroll)(k==='sel'?$('#featured'):$('#gallery')).scrollIntoView();
 }
 filters.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.k,true)});
-setFilter('sel');
+setFilter(KEY[location.hash.slice(1).toLowerCase()]||'sel',false,true);
+addEventListener('popstate',()=>{const h=location.hash.slice(1).toLowerCase();if(h&&!KEY[h])return;setFilter(KEY[h]||'sel',true,true)});
 // highlight current chapter while scrolling in "All" view
 const io=new IntersectionObserver(es=>{
   if(active!=='all'||scrollY<innerHeight*.6)return;
