@@ -12,8 +12,13 @@ const CHAPTERS=[
  {k:'architecture',t:'Street and Architecture',l:'Street & Architecture',d:'Buildings and the people who pass them: stone, iron, glass, fog and everyday journeys.'},
  {k:'abstract',t:'Abstract',d:'Where the subject dissolves into line, colour and feeling.'},
  {k:'landscape',t:'Landscape',d:'Mist, water, snow and the long light of the day.',g:'c2'},
- {k:'sky',t:'Sky Show',d:'Jets, smoke trails and tricolour over the airfield.'}
+ {k:'sky',t:'Sky Show',d:'Jets, smoke trails and tricolour over the airfield.'},
+ {k:'uk',t:'UK Drift',d:'Statues, stately halls, tall ships and glass towers across England.'}
 ];
+const SLUG={sel:'favourites',monochrome:'monochrome',unforced:'unforced',macro:'macro',story:'story',architecture:'architecture',abstract:'abstract',landscape:'landscape',sky:'skyshow',uk:'ukdrift'};
+const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
+const pageUrl=k=>k==='sel'?'index.html':SLUG[k]+'.html';
+const PAGE=KEY[(location.pathname.split('/').filter(Boolean).pop()||'').replace(/\.html$/,'').toLowerCase()]||'sel';
 const $=(s,r=document)=>r.querySelector(s);
 const main=$('#gallery'),filters=$('#filters');
 const pad=n=>String(n).padStart(2,'0');
@@ -55,7 +60,7 @@ CHAPTERS.forEach((c,i)=>{
     else seg('',list);
   }
   main.appendChild(s);
-  const b=document.createElement('button');b.dataset.k=c.k;b.textContent=c.l||c.t;filters.appendChild(b);
+  const b=document.createElement('a');b.dataset.k=c.k;b.href=pageUrl(c.k);b.textContent=c.l||c.t;filters.appendChild(b);
 });
 
 /* featured: six favourites, one look at the range */
@@ -66,36 +71,21 @@ const fg=document.createElement('div');fg.className='fgrid';
 FEATURED.forEach(([c,t])=>{const p=GALLERY[c].find(x=>x.title===t);if(p)fg.appendChild(tile(p,c))});
 fs.appendChild(fg);
 $('#about').after(fs);
-const all=document.createElement('button');all.dataset.k='all';all.textContent='All';filters.prepend(all);
 
 /* "Selected Works" first; chapters are opened one at a time from the nav or the list, never stacked */
-const sel=document.createElement('button');sel.dataset.k='sel';sel.textContent='Favourite Frames';filters.prepend(sel);
+const sel=document.createElement('a');sel.dataset.k='sel';sel.href=pageUrl('sel');sel.textContent='Favourite Frames';filters.prepend(sel);
 const pc=document.createElement('div');pc.className='phone-chaps';pc.innerHTML='<p>Open a chapter</p>';
-CHAPTERS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.k=c.k;b.textContent=c.l||c.t;pc.appendChild(b)});
+CHAPTERS.forEach(c=>{const b=document.createElement('a');b.href=pageUrl(c.k);b.dataset.k=c.k;b.textContent=c.l||c.t;pc.appendChild(b)});
 fs.appendChild(pc);
-pc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.k,true)});
-const SLUG={sel:'favourites',monochrome:'monochrome',unforced:'unforced',macro:'macro',story:'story',architecture:'architecture',abstract:'abstract',landscape:'landscape',sky:'skyshow'};
-const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
-function setFilter(k,scroll,fromHash){
-  if(k==='all')k='sel';
-  if(!fromHash&&active!==k&&SLUG[k]&&!(k==='sel'&&!location.hash))history.pushState(null,'',k==='sel'?location.pathname+location.search:'#'+SLUG[k]);
+function setFilter(k){
   active=k;
-  filters.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  filters.querySelectorAll('a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   document.querySelectorAll('.chapter').forEach(s=>s.classList.toggle('hide',s.dataset.cat!==k));
   $('#featured')?.classList.toggle('hide',k!=='sel');
   pc.classList.toggle('hide',k!=='sel');
-  if(scroll)(k==='sel'?$('#featured'):$('#gallery')).scrollIntoView();
 }
-filters.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.k,true)});
-setFilter(KEY[location.hash.slice(1).toLowerCase()]||'sel',false,true);
-addEventListener('popstate',()=>{const h=location.hash.slice(1).toLowerCase();if(h&&!KEY[h])return;setFilter(KEY[h]||'sel',true,true)});
-// highlight current chapter while scrolling in "All" view
-const io=new IntersectionObserver(es=>{
-  if(active!=='all'||scrollY<innerHeight*.6)return;
-  es.forEach(e=>{if(e.isIntersecting)filters.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===e.target.dataset.cat))});
-},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('.chapter').forEach(s=>io.observe(s));
-
+setFilter(PAGE);
+if(PAGE!=='sel'&&!location.hash)$('#gallery').scrollIntoView();
 /* lightbox */
 const lb=$('#lb'),lbImg=$('#lb-img');let set=[],idx=0,opener=null;
 function show(){
@@ -376,8 +366,8 @@ $('#theme').addEventListener('click',()=>{
 
 /* brand link: back to the home view (selected works, top of page) */
 $('.brand').addEventListener('click',e=>{
+  if(active!=='sel')return;
   e.preventDefault();
-  if(typeof setFilter==='function'&&active!=='sel')setFilter('sel');
   scrollTo({top:0,behavior:'smooth'});
 });
 

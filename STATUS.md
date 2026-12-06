@@ -31,3 +31,7 @@ Not verified: real phones, the piano sound and volume, real-mouse banner hover, 
 ## Deliverables
 - ZIP for forwarding: `~/Desktop/aashish-website.zip` (47 MB, no git history).
 - This file is local only; it is not committed or published.
+
+## Album pages (2026-12-06)
+- Each album is its own page (`ukdrift.html`, `skyshow.html`, `landscape.html`, ...), generated from `index.html` by `python3 build.py` (also writes `sitemap.xml`). Never hand-edit the generated pages; edit `index.html`/`script.js`, bump `?v=`, re-run `build.py`.
+- `script.js` picks the chapter from the file name. Nav items are real links (`slug.html` on file://, `/slug` on the web). Old `index.html#slug` links redirect.
