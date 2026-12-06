@@ -1,5 +1,9 @@
-/* street photographs are shown inside the Architecture chapter */
-GALLERY.architecture=GALLERY.architecture.concat(GALLERY.street);delete GALLERY.street;
+/* Street and Architecture: UK photographs live at the end of UK Drift; the rest stay in their own chapter */
+const NON_UK=['architecture-15','street-03','street-09'];
+const STREET_ALL=GALLERY.architecture.concat(GALLERY.street);delete GALLERY.street;
+GALLERY.architecture=STREET_ALL.filter(p=>NON_UK.includes(p.id));
+const UK_N=GALLERY.uk.length;GALLERY.uk=GALLERY.uk.concat(STREET_ALL.filter(p=>!NON_UK.includes(p.id)));
+const UK_STREET_N=GALLERY.uk.length-UK_N;
 /* Landscape: wide frames first, vertical frames after (stable order) */
 const LAND_W=GALLERY.landscape.filter(p=>p.w>p.h).length;GALLERY.landscape=GALLERY.landscape.filter(p=>p.w>p.h).concat(GALLERY.landscape.filter(p=>p.w<=p.h));
 /* Light and Shadow is the second segment of the Monochrome chapter */
@@ -13,7 +17,9 @@ const CHAPTERS=[
  {k:'abstract',t:'Abstract',d:'Where the subject dissolves into line, colour and feeling.'},
  {k:'landscape',t:'Landscape',d:'Mist, water, snow and the long light of the day.',g:'c2'},
  {k:'sky',t:'Sky Show',d:'Jets, smoke trails and tricolour over the airfield.'},
- {k:'uk',t:'UK Drift',d:'Statues, stately halls, tall ships and glass towers across England.'}
+ {k:'uk',t:'UK Drift',d:'Statues, stately halls, tall ships and glass towers across England.',lead:{id:'uk-cover',title:'Under the Vaulted Skylights',w:1628,h:1214},
+  intro:'Frames from a drift through England: grand rooms and gardens, the river at Greenwich, towers of glass, statues standing watch, and the streets between.',
+  sections:[['The Stately Home',1,13],['Along the Way',14,17],['Greenwich',18,26],['Glass and Steel',27,31],['Museums and Monuments',32,39],['Street and Architecture',UK_N+1,UK_N+UK_STREET_N]]}
 ];
 const SLUG={sel:'favourites',monochrome:'monochrome',unforced:'unforced',macro:'macro',story:'story',architecture:'architecture',abstract:'abstract',landscape:'landscape',sky:'skyshow',uk:'ukdrift'};
 const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
@@ -38,6 +44,12 @@ CHAPTERS.forEach((c,i)=>{
   const s=document.createElement('section');
   s.className='chapter '+(c.cls||'');s.id=c.k;s.dataset.cat=c.k;
   s.innerHTML=`<div class="chapter-head"><span class="num">${pad(i+1)}</span><div><h2>${c.t}</h2><p>${c.d}</p></div><span class="count">${list.length} photographs</span></div>`;
+  if(c.lead){
+    const lp=c.lead,f=document.createElement('button');
+    f.type='button';f.className='lead';f.dataset.id=lp.id;f.setAttribute('aria-label','View '+lp.title);
+    f.innerHTML=`<img src="photos/${lp.id}.jpg" width="${lp.w}" height="${lp.h}" alt="${lp.title}" fetchpriority="high" decoding="async"><span class="lead-txt"><b>${lp.title}</b><i>${c.intro}</i></span>`;
+    s.appendChild(f);
+  }
   if(c.k==='story'){
     const w=document.createElement('div');w.className='story-list';
     list.forEach((p,n)=>{
@@ -50,13 +62,14 @@ CHAPTERS.forEach((c,i)=>{
     s.appendChild(w);
   }else{
     const seg=(title,items,wide)=>{
-      if(c.k==='monochrome'||c.k==='landscape'){const h=document.createElement('h3');h.className='seg-head';h.textContent=title;s.appendChild(h)}
+      if(title){const h=document.createElement('h3');h.className='seg-head';h.textContent=title;s.appendChild(h)}
       const g=document.createElement('div');g.className='grid '+((wide??c.g==='c2')?'c2':'');
       items.forEach(p=>g.appendChild(tile(p,c.k)));
       s.appendChild(g);
     };
     if(c.k==='monochrome'){seg('Monochrome',list.slice(0,MONO_N));seg('Light and Shadow',list.slice(MONO_N))}
     else if(c.k==='landscape'){seg('Wide frames',list.slice(0,LAND_W),true);seg('Vertical frames',list.slice(LAND_W),false)}
+    else if(c.sections)c.sections.forEach(([t,a,b])=>seg(t,list.slice(a-1,b)));
     else seg('',list);
   }
   main.appendChild(s);
@@ -95,12 +108,12 @@ function show(){
   [idx+1,idx-1].forEach(i=>{const q=set[(i+set.length)%set.length];if(q)new Image().src='photos/'+q.dataset.id+'.jpg'});
 }
 function open(t){
-  set=[...t.closest('.chapter,.featured').querySelectorAll('.tile,.slide')].filter(e=>e.offsetParent!==null);idx=set.indexOf(t);
+  set=[...t.closest('.chapter,.featured').querySelectorAll('.tile,.slide')].filter(e=>e.offsetParent!==null);if(t.classList.contains('lead')){const m=set.find(e=>e.dataset.id===t.dataset.id);if(m)t=m;else set=[t]}idx=set.indexOf(t);
   opener=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show();$('.lb-close').focus();
 }
 function close(){lb.hidden=true;document.body.style.overflow='';lbImg.src='';if(opener&&opener.focus)opener.focus()}
 const step=d=>{idx=(idx+d+set.length)%set.length;show()};
-main.addEventListener('click',e=>{const t=e.target.closest('.tile,.slide');if(t&&!window.__dragged)open(t)});
+main.addEventListener('click',e=>{const t=e.target.closest('.tile,.slide,.lead');if(t&&!window.__dragged)open(t)});
 $('.lb-close').onclick=close;$('.lb-prev').onclick=()=>step(-1);$('.lb-next').onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(lb.hidden)return;

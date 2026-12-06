@@ -15,6 +15,7 @@ ALBUMS = {  # slug: (title, description)
  "skyshow": ("Sky Show", "Jets, smoke trails and tricolour over the airfield."),
  "ukdrift": ("UK Drift", "Statues, stately halls, tall ships and glass towers across England."),
 }
+COVER = {"ukdrift": "og/ukdrift.jpg"}  # per-album share image (1200x630); others use the site image
 tpl = (R / "index.html").read_text()
 def sub(h, pat, new):
     out, n = re.subn(pat, lambda m: new, h, count=1); assert n == 1, pat; return out
@@ -26,7 +27,12 @@ for slug, (t, d) in ALBUMS.items():
     h = sub(h, r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{d}">')
     h = sub(h, r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{BASE}{slug}.html">')
     h = sub(h, r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{BASE}{slug}.html">')
+    if slug in COVER:
+        h = sub(h, r'<meta property="og:image" content=".*?">', f'<meta property="og:image" content="{BASE}{COVER[slug]}">')
+        h = sub(h, r'<meta property="og:image:width" content=".*?">', '<meta property="og:image:width" content="1200">')
+        h = sub(h, r'<meta property="og:image:height" content=".*?">', '<meta property="og:image:height" content="630">')
     (R / f"{slug}.html").write_text(h)
 urls = [BASE] + [BASE + s + ".html" for s in ALBUMS]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("built", len(ALBUMS), "pages")
+

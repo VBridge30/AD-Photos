@@ -11,7 +11,7 @@ Updated: 2026-11-21 · Live: https://www.vbridge.in · Repo: VBridge30/AD-Photos
 ## What the site does
 - **Intro:** blue name draws and fills, "PHOTOGRAPHS" reveals letter by letter, underline draws and shines in a slow loop; waits for a click, Enter, Space or Esc ("click anywhere to enter" at the bottom). Plays once per session; skipped with reduced motion.
 - **Hero:** typewriter tagline with blinking caret.
-- **Chapters (7):** Monochrome and Light and Shadow, Unforced Frames, Macro, Story, Street and Architecture, Abstract, Landscape. 153 photographs.
+- **Chapters (9):** Monochrome and Light and Shadow, Unforced Frames, Macro, Story, Street and Architecture, Abstract, Landscape, Sky Show, UK Drift. UK photos from Street and Architecture sit at the end of UK Drift; ids in `NON_UK` (script.js) stay in Street and Architecture.
 - **Navigation:** Selected Works first; one chapter at a time (desktop and phone). Phone uses a three-bar menu with a blue "aashish.in" title. Desktop nav tightened for 601–1420px; wraps to two rows at 601–1100px.
 - **Landscape:** opens in grid with "Wide frames" (2 columns) then "Vertical frames" (3 columns); slider uses the same wide-first order. Architecture opens in slider.
 - **Photo exhibition:** curved 3D gallery wall with the main photo highlighted; opens the lightbox.
