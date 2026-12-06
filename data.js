@@ -501,12 +501,6 @@ window.GALLERY={
    "h": 1921
   },
   {
-   "id": "street-02",
-   "title": "Ascent",
-   "w": 1771,
-   "h": 2362
-  },
-  {
    "id": "street-03",
    "title": "Rangoli Morning",
    "w": 1024,

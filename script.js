@@ -1,5 +1,5 @@
 /* Street and Architecture: UK photographs live at the end of UK Drift; the rest stay in their own chapter */
-const NON_UK=['architecture-15','street-03','street-09'];
+const NON_UK=['architecture-15','architecture-16','street-01','street-03','street-09'];
 const STREET_ALL=GALLERY.architecture.concat(GALLERY.street);delete GALLERY.street;
 GALLERY.architecture=STREET_ALL.filter(p=>NON_UK.includes(p.id));
 const UK_N=GALLERY.uk.length;GALLERY.uk=GALLERY.uk.concat(STREET_ALL.filter(p=>!NON_UK.includes(p.id)));
