@@ -355,18 +355,23 @@ html[data-theme="light"] .hl-plaque span,html[data-theme="light"] .hl-rooms butt
 html[data-theme="light"] .hl-rooms button.on{color:#1c1b19}
 @media (prefers-reduced-motion:reduce){.hf,.hf img,.hall{transition:none}}
 
-/* phone: blue wordmark on top, chapters behind a three-bar menu button */
-#menuBtn{display:none}
+/* albums live behind a three-bar menu button on every screen size */
+#menuBtn{display:grid}
+nav{flex-wrap:nowrap!important}
+nav .nav-right{gap:.4rem}
+.nav-title{flex:1;min-width:0;text-align:center;font-size:.78rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-title b{font-weight:500}
+.nav-title span{color:var(--mute);margin-left:.6em}
+nav .filters{display:none;position:fixed;left:0;right:0;top:var(--navh,56px);z-index:19;width:auto;order:0;flex-direction:column;gap:0;overflow:visible;flex-wrap:nowrap;justify-content:flex-start;background:var(--bg);border-bottom:1px solid var(--line);padding:6px var(--gutter) 14px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+nav.menu-open .filters{display:flex}
+nav .filters a{text-align:left;font-size:.85rem;letter-spacing:.16em;padding:.9rem .2rem;border-bottom:1px solid var(--line)}
+nav .filters a:last-child{border-bottom:0}
+nav .filters a.on{border-color:var(--line);color:var(--blue)}
+@media (min-width:601px){nav .filters{left:auto;right:var(--gutter);width:min(360px,calc(100vw - 2*var(--gutter)));border:1px solid var(--line);border-top:0;max-height:calc(100vh - var(--navh,56px) - 12px);overflow-y:auto}}
 @media (max-width:600px){
   .wm use[stroke-width="24"]{stroke:var(--blue)!important}
   .wm [style*="--mute"]{fill:var(--blue)!important}
-  #menuBtn{display:grid}
-  nav .nav-right{gap:.4rem}
-  nav .filters{display:none;position:fixed;left:0;right:0;top:var(--navh,56px);z-index:19;flex-direction:column;gap:0;overflow:visible;background:var(--bg);border-bottom:1px solid var(--line);padding:6px var(--gutter) 14px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
-  nav.menu-open .filters{display:flex}
-  nav .filters a{text-align:left;font-size:.85rem;letter-spacing:.16em;padding:.9rem .2rem;border-bottom:1px solid var(--line)}
-  nav .filters a:last-child{border-bottom:0}
-  nav .filters a.on{border-color:var(--line);color:var(--blue)}
+  .nav-title{display:none}
 }
 
 /* phone: browse by chapter buttons, one chapter at a time */

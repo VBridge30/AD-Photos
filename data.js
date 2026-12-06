@@ -667,12 +667,6 @@ window.GALLERY={
    "h": 1920
   },
   {
-   "id": "landscape-10",
-   "title": "Waiting on the Path",
-   "w": 1281,
-   "h": 960
-  },
-  {
    "id": "landscape-11",
    "title": "Through the Branches",
    "w": 1080,
