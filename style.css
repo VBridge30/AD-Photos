@@ -471,8 +471,8 @@ html[data-theme="light"] .feed::after{background:radial-gradient(circle,rgba(31,
 /* album lead photo */
 .lead{display:block;position:relative;width:100%;max-width:1400px;margin:0 auto clamp(28px,5vw,56px);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;overflow:hidden}
 .lead img{display:block;width:100%;height:clamp(260px,52vw,640px);object-fit:cover;object-position:50% 30%}
-.lead-txt{position:absolute;left:0;right:0;bottom:0;padding:clamp(40px,8vw,110px) clamp(16px,3vw,40px) clamp(14px,2.4vw,30px);background:linear-gradient(transparent,rgba(0,0,0,.72));color:#f3efe8}
+.lead-txt{position:absolute;left:0;right:0;bottom:0;padding:clamp(40px,8vw,110px) clamp(16px,3vw,40px) clamp(14px,2.4vw,30px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 35%,rgba(0,0,0,.88));color:#f3efe8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .lead-txt b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,3vw,2.2rem)}
 .lead-txt i{display:block;font-style:normal;max-width:56ch;margin-top:.4rem;font-size:clamp(.82rem,1.3vw,.98rem);line-height:1.5;color:#d9d3c8}
 .chapter[data-view="slider"] .lead,.chapter[data-view="cal"] .lead{display:none}
-@media (max-width:600px){.lead{margin-bottom:22px}.lead img{height:clamp(240px,78vw,420px)}.lead-txt{padding:48px 14px 12px}.lead-txt i{font-size:.78rem;line-height:1.45}}
+@media (max-width:600px){.lead{margin-bottom:22px}.lead img{height:clamp(240px,78vw,420px)}.lead-txt{padding:72px 14px 12px}.lead-txt i{font-size:.78rem;line-height:1.45}}
