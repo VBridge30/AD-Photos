@@ -16,7 +16,7 @@ type Photo = { id: string; legacy_id: string | null; album_id: string; title: st
 
 const css = `
 .a{max-width:1200px;margin:0 auto;padding:20px}
-.a h1{font-size:20px;margin:0 0 14px}.a h2{font-size:16px;margin:18px 0 8px}
+.a h1{font-family:Gloock,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 14px}.a h2{font-size:16px;margin:18px 0 8px}
 .a input,.a textarea,.a select{background:#1c1c1c;color:#eee;border:1px solid #444;border-radius:6px;padding:8px;font:inherit;width:100%;box-sizing:border-box}
 .a textarea{min-height:70px}
 .a button{background:#00b4ff;color:#001;border:0;border-radius:6px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
@@ -215,8 +215,8 @@ const loginCss = `
 @media(min-width:1000px){.lg{align-items:flex-start;padding-top:47vh}}
 .lg-card{width:100%;max-width:380px;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;
   padding:36px 32px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.lg-mark{display:block;margin:0 auto 18px}
-.lg-name{text-align:center;font-size:19px;font-weight:600;letter-spacing:.02em;margin:0}
+.lg-mark{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;background:#000;border:1px solid #2a2a2a;border-radius:8px;font-family:Gloock,Georgia,serif;font-size:36px;line-height:1;letter-spacing:.02em;color:#00b4ff;user-select:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.lg-name{text-align:center;font-family:Gloock,Georgia,serif;font-size:29px;font-weight:400;letter-spacing:.005em;margin:0}
 .lg-sub{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#7d7d7d;margin:6px 0 28px}
 .lg-f{display:grid;gap:16px}
 .lg-f label{font-size:12px;color:#9a9a9a;margin-bottom:6px;display:block}
@@ -237,11 +237,7 @@ function Login() {
     <div className="lg">
       <style>{loginCss}</style>
       <div className="lg-card">
-        <svg className="lg-mark" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#0b0b0b" stroke="#2a2a2a" />
-          <circle cx="32" cy="32" r="15" fill="none" stroke="#00b4ff" strokeWidth="5" />
-          <circle cx="32" cy="32" r="5" fill="#00b4ff" />
-        </svg>
+        <div className="lg-mark" aria-hidden="true">AD</div>
         <h1 className="lg-name">Aashish Deshpande</h1>
         <div className="lg-sub">Portfolio admin</div>
         <form className="lg-f" onSubmit={async (e) => { e.preventDefault(); setB(true); setErr('');
