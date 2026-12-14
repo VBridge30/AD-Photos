@@ -212,7 +212,7 @@ export default function Admin() {
 const loginCss = `
 .lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;
   background:linear-gradient(rgba(8,8,8,.3),rgba(8,8,8,.55)),url(/admin-bg.jpg) 58% 0%/cover no-repeat fixed,#0b0b0b}
-@media(min-width:1000px){.lg{justify-content:flex-start;padding-left:5vw}}
+@media(min-width:1000px){.lg{align-items:flex-start;padding-top:47vh}}
 .lg-card{width:100%;max-width:380px;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;
   padding:36px 32px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .lg-mark{display:block;margin:0 auto 18px}
