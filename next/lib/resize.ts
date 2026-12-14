@@ -1,0 +1,22 @@
+// Browser-side image resize: one JPEG at most 2400px on the long side (never upscaled) and a 600px thumbnail.
+async function encode(bmp: ImageBitmap, max: number, quality: number) {
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d')!;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, w, h);
+  const blob: Blob = await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode failed'))), 'image/jpeg', quality));
+  c.width = c.height = 0;
+  return { blob, w, h };
+}
+
+export async function resizeForUpload(file: File) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  try {
+    const full = await encode(bmp, 2400, 0.85);
+    const thumb = await encode(bmp, 600, 0.8);
+    return { full: full.blob, thumb: thumb.blob, width: full.w, height: full.h };
+  } finally { bmp.close(); }
+}
