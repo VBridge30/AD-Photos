@@ -14,9 +14,16 @@ async function encode(bmp: ImageBitmap, max: number, quality: number) {
 }
 
 export async function resizeForUpload(file: File) {
+  const isHeic = /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
   let bmp: ImageBitmap;
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-  catch { throw new Error(`this browser cannot open ${file.type || file.name.split('.').pop()} files (HEIC works in Safari only); convert to JPEG first`); }
+  catch {
+    if (!isHeic) throw new Error(`this browser cannot open ${file.type || file.name.split('.').pop()} files; convert to JPEG first`);
+    // Chrome and Firefox cannot decode HEIC: convert it in the browser (loaded only when needed).
+    const { heicTo } = await import('heic-to');
+    const jpg = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.95 });
+    bmp = await createImageBitmap(jpg, { imageOrientation: 'from-image' });
+  }
   try {
     const full = await encode(bmp, 2400, 0.85);
     const thumb = await encode(bmp, 600, 0.8);

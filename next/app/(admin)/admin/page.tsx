@@ -183,7 +183,7 @@ export default function Admin() {
         <div className="bar">
           <input ref={fileRef} type="file" accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.gif" multiple style={{ maxWidth: 360 }} disabled={busy} />
           <button disabled={busy} onClick={() => fileRef.current?.files?.length && upload(fileRef.current.files)}>Upload</button>
-          <span style={{ color: '#888', fontSize: 12 }}>Any image type your browser can open (JPEG, PNG, WebP, AVIF, GIF, BMP; HEIC in Safari). Resized in your browser (2400 px), saved as JPEG.</span>
+          <span style={{ color: '#888', fontSize: 12 }}>Any image type your browser can open (JPEG, PNG, WebP, AVIF, GIF, BMP; HEIC converted in your browser). Resized in your browser (2400 px), saved as JPEG.</span>
         </div>
         <div className="grid">
           {list.map((p, i) => (
