@@ -1,0 +1,30 @@
+name: Weekly content backup
+# Saves albums and photo records (titles, order, favourites, sections) as JSON in backups/.
+on:
+  schedule:
+    - cron: '41 4 * * 1'   # Mondays
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export from Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          mkdir -p backups
+          get() { curl -sf "$SUPABASE_URL/rest/v1/$1" -H "apikey: $SUPABASE_ANON_KEY" -H "Range-Unit: items" -H "Range: 0-4999"; }
+          albums=$(get "albums?select=*&order=sort_order")
+          photos=$(get "photos?select=*&order=album_id,sort_order")
+          jq -n --argjson a "$albums" --argjson p "$photos" '{albums:$a, photos:$p}' > backups/site-backup.json
+          jq -e '(.albums|length) > 0 and (.photos|length) > 0' backups/site-backup.json
+      - name: Commit if changed
+        run: |
+          git config user.name "backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+          git add backups/site-backup.json
+          git diff --cached --quiet || (git commit -m "Weekly content backup" && git push)
