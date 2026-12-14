@@ -181,9 +181,9 @@ export default function Admin() {
         <AlbumForm key={album.id} album={album} count={list.length} busy={busy} run={run} must={must} />
         <h2>Photos in this album</h2>
         <div className="bar">
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" multiple style={{ maxWidth: 360 }} disabled={busy} />
+          <input ref={fileRef} type="file" accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.gif" multiple style={{ maxWidth: 360 }} disabled={busy} />
           <button disabled={busy} onClick={() => fileRef.current?.files?.length && upload(fileRef.current.files)}>Upload</button>
-          <span style={{ color: '#888', fontSize: 12 }}>JPEG, PNG or WebP. Resized in your browser (2400 px).</span>
+          <span style={{ color: '#888', fontSize: 12 }}>Any image type your browser can open (JPEG, PNG, WebP, AVIF, GIF, BMP; HEIC in Safari). Resized in your browser (2400 px), saved as JPEG.</span>
         </div>
         <div className="grid">
           {list.map((p, i) => (

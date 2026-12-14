@@ -5,6 +5,7 @@ async function encode(bmp: ImageBitmap, max: number, quality: number) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); // transparent PNG/WebP/GIF areas become white instead of black
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(bmp, 0, 0, w, h);
   const blob: Blob = await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode failed'))), 'image/jpeg', quality));
@@ -13,7 +14,9 @@ async function encode(bmp: ImageBitmap, max: number, quality: number) {
 }
 
 export async function resizeForUpload(file: File) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  let bmp: ImageBitmap;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { throw new Error(`this browser cannot open ${file.type || file.name.split('.').pop()} files (HEIC works in Safari only); convert to JPEG first`); }
   try {
     const full = await encode(bmp, 2400, 0.85);
     const thumb = await encode(bmp, 600, 0.8);
