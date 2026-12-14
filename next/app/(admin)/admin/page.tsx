@@ -209,20 +209,55 @@ export default function Admin() {
   );
 }
 
+const loginCss = `
+.lg{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;
+  background:linear-gradient(rgba(8,8,8,.45),rgba(8,8,8,.7)),url(/admin-bg.jpg) center/cover no-repeat fixed,#0b0b0b}
+.lg-card{width:100%;max-width:380px;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  padding:36px 32px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lg-mark{display:block;margin:0 auto 18px}
+.lg-name{text-align:center;font-size:19px;font-weight:600;letter-spacing:.02em;margin:0}
+.lg-sub{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#7d7d7d;margin:6px 0 28px}
+.lg-f{display:grid;gap:16px}
+.lg-f label{font-size:12px;color:#9a9a9a;margin-bottom:6px;display:block}
+.lg-f input{width:100%;box-sizing:border-box;background:#111;color:#f0f0f0;border:1px solid #2e2e2e;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.lg-f input:focus{border-color:#00b4ff;box-shadow:0 0 0 3px rgba(0,180,255,.18)}
+.lg-pw{position:relative}.lg-pw input{padding-right:58px}
+.lg-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#8a8a8a;font:inherit;font-size:12px;padding:6px 8px;cursor:pointer}
+.lg-pw button:hover{color:#ddd}
+.lg-go{margin-top:6px;width:100%;background:#00b4ff;color:#001018;border:0;border-radius:9px;padding:12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:filter .15s}
+.lg-go:hover{filter:brightness(1.1)}.lg-go:disabled{opacity:.55;cursor:default}
+.lg-err{font-size:13px;color:#ff8a80;background:rgba(192,57,43,.14);border:1px solid rgba(192,57,43,.4);border-radius:8px;padding:9px 11px}
+.lg-foot{text-align:center;margin-top:22px;font-size:12px;color:#5f5f5f}
+`;
+
 function Login() {
-  const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [err, setErr] = useState(''), [b, setB] = useState(false);
+  const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [err, setErr] = useState(''), [b, setB] = useState(false), [show, setShow] = useState(false);
   return (
-    <div className="a" style={{ maxWidth: 380, paddingTop: 80 }}>
-      <style>{css}</style>
-      <h1>Admin sign in</h1>
-      <form onSubmit={async (e) => { e.preventDefault(); setB(true); setErr('');
-        const { error } = await sb.auth.signInWithPassword({ email, password: pw });
-        if (error) setErr(error.message); setB(false); }} style={{ display: 'grid', gap: 10 }}>
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required />
-        <input type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" required />
-        <button disabled={b}>Sign in</button>
-        {err && <div className="msg err">{err}</div>}
-      </form>
+    <div className="lg">
+      <style>{loginCss}</style>
+      <div className="lg-card">
+        <svg className="lg-mark" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0b0b0b" stroke="#2a2a2a" />
+          <circle cx="32" cy="32" r="15" fill="none" stroke="#00b4ff" strokeWidth="5" />
+          <circle cx="32" cy="32" r="5" fill="#00b4ff" />
+        </svg>
+        <h1 className="lg-name">Aashish Deshpande</h1>
+        <div className="lg-sub">Portfolio admin</div>
+        <form className="lg-f" onSubmit={async (e) => { e.preventDefault(); setB(true); setErr('');
+          const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+          if (error) setErr(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message); setB(false); }}>
+          <div><label htmlFor="em">Email</label>
+            <input id="em" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" autoFocus required /></div>
+          <div><label htmlFor="pw">Password</label>
+            <div className="lg-pw">
+              <input id="pw" type={show ? 'text' : 'password'} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" required />
+              <button type="button" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+            </div></div>
+          {err && <div className="lg-err" role="alert">{err}</div>}
+          <button className="lg-go" disabled={b}>{b ? 'Signing in…' : 'Sign in'}</button>
+        </form>
+        <div className="lg-foot">Authorised access only</div>
+      </div>
     </div>
   );
 }
