@@ -211,7 +211,8 @@ export default function Admin() {
 
 const loginCss = `
 .lg{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;
-  background:linear-gradient(rgba(8,8,8,.45),rgba(8,8,8,.7)),url(/admin-bg.jpg) center/cover no-repeat fixed,#0b0b0b}
+  background:linear-gradient(rgba(8,8,8,.45),rgba(8,8,8,.7)),url(/admin-bg.jpg) 62% center/cover no-repeat fixed,#0b0b0b}
+@media(min-width:1000px){.lg{place-items:center start;padding-left:7vw}}
 .lg-card{width:100%;max-width:380px;background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;
   padding:36px 32px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .lg-mark{display:block;margin:0 auto 18px}
