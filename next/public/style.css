@@ -314,13 +314,9 @@ html.intro-on body{overflow:hidden}
 
 /* tagline typewriter caret */
 .hero .tagline{min-height:1.4em}
-.hero .tagline .caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:#7cc4ff;animation:caretBlink 1s steps(1) infinite}
-@keyframes caretBlink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.hero .tagline .caret{display:none}}
 
 ::selection{background:var(--blue);color:#04141f}
 footer a:hover{color:var(--blue);border-color:var(--blue)}
-.hero .tagline .caret{background:var(--blue)}
 
 /* exhibition view: a curved gallery wall seen from the middle of the room */
 .hall{position:fixed;inset:0;z-index:90;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#34302b 0%,#171513 60%,#0c0b0a 100%);color:#e9e2d6;overscroll-behavior:contain;opacity:0;transition:opacity .35s ease}

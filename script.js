@@ -567,14 +567,14 @@ $('.brand').addEventListener('click',e=>{
   addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();enter()}});
 })();
 
-/* hero tagline: typewriter with blinking caret (starts after the intro) */
+/* hero tagline: typewriter, no blinking caret (it looked like an editable field) (starts after the intro) */
 (function(){
   const el=document.querySelector('.hero .tagline');if(!el)return;
   const full=el.textContent.trim();
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(reduce)return;
   el.setAttribute('aria-label',full);
-  el.innerHTML='<span class="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>';
+  el.innerHTML='<span class="tw" aria-hidden="true"></span>';
   const tw=el.querySelector('.tw');
   let started=false;
   const type=()=>{if(started)return;started=true;let i=0;
